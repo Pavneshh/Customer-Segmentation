@@ -1,103 +1,246 @@
-# 🎯 Customer Segmentation Dashboard
+# Customer Segmentation Dashboard
 
-> **CodTech Data Science Internship · Task 2**  
-> KMeans Clustering on Mall Customers Dataset — end-to-end ML project with a production-style Streamlit dashboard.
+An interactive Machine Learning project that analyzes mall customer data and groups customers into meaningful segments using **K-Means Clustering**. The project includes an interactive Streamlit dashboard for customer analysis, visualization, and segment prediction.
 
----
+## 🚀 Live Demo
 
-## 📸 Dashboard Preview
+**[Open Customer Segmentation Dashboard](https://customer-segmentation-zvgkb6nea4nvoirl2mdezg.streamlit.app/)**
 
-| Overview | Segment Analysis | Predict Customer |
-|----------|-----------------|-----------------|
-| KPI cards, scatter plot, gender & age charts | Radar chart, persona cards, business strategies | Input sliders → live cluster prediction |
+## 📌 Project Overview
 
----
+Customer segmentation is the process of dividing customers into groups based on shared characteristics and purchasing behavior.
 
-## 🚀 Features
+This project uses the Mall Customers dataset to identify customer groups based on:
+- Annual Income
+- Spending Score
+- Age
 
-- **KMeans Clustering** — 5 data-driven customer segments with business persona labels
-- **Interactive Dashboard** — 4-page Streamlit app with dark professional UI
-- **Live Prediction** — enter age, income & spending score to classify a new customer
-- **Filters** — gender, age range, cluster segment
-- **Export** — download filtered CSV from dashboard
-- **Model Persistence** — KMeans + StandardScaler saved via Joblib
+K-Means clustering is used to identify five customer segments, helping businesses understand customer behavior and develop targeted marketing strategies.
 
----
+## ✨ Features
 
-## 🗂️ Project Structure
+- Interactive Streamlit dashboard.
+- Customer segmentation using K-Means clustering.
+- Customer distribution and demographic analysis.
+- Interactive charts and visualizations.
+- Customer segment prediction using input features.
+- Segment-wise insights and business strategies.
+- Data filtering and CSV download functionality.
 
-```
+## 📊 Dashboard Sections
+
+The dashboard contains six main sections:
+
+### 1. Home
+- Key performance indicators.
+- Customer segment distribution.
+- Income vs. spending score visualization.
+- Segment-wise statistics.
+
+### 2. Overview
+- Customer income and spending analysis.
+- Age distribution.
+- Gender distribution.
+- Spending score comparison.
+- Correlation heatmap.
+
+### 3. Segments
+Displays five customer personas with their characteristics, statistics, and suggested business strategies.
+
+| Cluster | Customer Segment | Description |
+|---|---|---|
+| 0 | Middle-Ground Regulars | Customers with moderate income and spending behavior. |
+| 1 | Premium Buyers | Customers with high income and high spending scores. |
+| 2 | Aspirational Spenders | Customers with lower income but relatively high spending scores. |
+| 3 | Cautious High-Earners | Customers with high income but lower spending scores. |
+| 4 | Budget Shoppers | Customers with lower income and lower spending scores. |
+
+### 4. Predict
+- Enter customer age, annual income, spending score, and gender.
+- Predict the customer's segment.
+- View segment-specific insights and suggested strategies.
+
+### 5. Analytics
+Provides deeper customer insights through:
+- Income analysis.
+- Age patterns.
+- Spending intelligence.
+- Interactive charts and observations.
+
+### 6. Data
+- View customer records.
+- Filter customers by different attributes.
+- Select columns for analysis.
+- Download filtered or complete customer data.
+- Explore descriptive and segment-wise statistics.
+
+## 🧠 Machine Learning Workflow
+
+1. Data loading and inspection.
+2. Data cleaning and preprocessing.
+3. Feature selection.
+4. Feature scaling using StandardScaler.
+5. Finding an appropriate number of clusters using the Elbow Method and Silhouette Score.
+6. Applying K-Means clustering.
+7. Creating customer segments.
+8. Saving the trained model and processed data.
+9. Integrating the model with the Streamlit dashboard.
+
+## 📁 Project Structure
+
+```text
 Customer-Segmentation/
-├── data/
-│   └── Mall_Customers.csv          # Source dataset
+│
+├── app/
+│
 ├── dashboard/
-│   └── app.py                      # Main Streamlit dashboard
-├── notebooks/
-│   └── train_model.py              # Training pipeline
-├── models/
-│   ├── kmeans_model.pkl            # Saved KMeans model
-│   └── scaler.pkl                  # Saved StandardScaler
-├── reports/
-│   └── customer_segments.csv       # Final labeled dataset
+│   └── app.py
+│
+├── data/
+│   └── Mall_Customers.csv
+│
 ├── images/
-│   ├── cluster_plot.png
-│   └── elbow_silhouette.png
+│   ├── elbow_silhouette.png
+│   └── cluster_plot.png
+│
+├── models/
+│   ├── kmeans_model.pkl
+│   └── scaler.pkl
+│
+├── notebooks/
+│   ├── Customer_Segmentation.ipynb
+│   └── train_model.py
+│
+├── reports/
+│   └── customer_segments.csv
+│
 ├── requirements.txt
 └── README.md
 ```
 
----
+## 📂 Dataset
 
-## ⚙️ Setup & Run
+**Dataset:** Mall Customers Dataset
+
+| Column | Description |
+|---|---|
+| CustomerID | Unique customer identifier |
+| Gender | Customer gender |
+| Age | Customer age |
+| Annual Income (k$) | Annual income in thousands |
+| Spending Score (1-100) | Spending behavior score |
+
+- Total records: 200
+- Original features: 5
+- Clustering features: Age, Annual Income, Spending Score
+- Number of clusters: 5
+
+## 🛠️ Technologies Used
+
+- **Programming Language:** Python
+- **Data Analysis:** Pandas, NumPy
+- **Data Visualization:** Matplotlib, Seaborn, Plotly
+- **Machine Learning:** Scikit-learn, K-Means Clustering
+- **Web Application:** Streamlit
+- **Model Persistence:** Joblib
+- **Development Environment:** Jupyter Notebook, VS Code
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
 
 ```bash
-# 1. Clone / download the project
-git clone https://github.com/<your-username>/Customer-Segmentation.git
-cd Customer-Segmentation
-
-# 2. Create virtual environment
-python -m venv testenv
-source testenv/bin/activate        # Windows: testenv\Scripts\activate
-
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Train the model (generates model + report CSV)
-python notebooks/train_model.py
-
-# 5. Launch the dashboard
-cd dashboard
-streamlit run app.py
+git clone https://github.com/Pavneshh/Customer-Segmentation.git
 ```
 
----
+### 2. Navigate to the project directory
 
-## 📊 Customer Segments
+```bash
+cd Customer-Segmentation
+```
 
-| # | Segment | Avg Income | Avg Spending | Profile |
-|---|---------|-----------|-------------|---------|
-| 0 | 💼 Middle-Ground Regulars | $55k | 50 | Balanced, largest group |
-| 1 | 🏆 Premium Buyers | $87k | 82 | High income + high spend |
-| 2 | 🔥 Aspirational Spenders | $26k | 79 | Low income, high spend |
-| 3 | 💰 Cautious High-Earners | $88k | 17 | Earn well, spend little |
-| 4 | 📦 Budget Shoppers | $26k | 21 | Price-sensitive |
+### 3. Create a virtual environment
 
----
+```bash
+python -m venv .venv
+```
 
-## 🛠️ Tech Stack
+### 4. Activate the virtual environment
 
-`Python` · `Scikit-learn` · `Streamlit` · `Plotly` · `Pandas` · `NumPy` · `Joblib`
+**Windows PowerShell:**
 
----
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-## 👤 Author
+**Windows CMD:**
 
-**Shyam** — BE Computer Engineering, GTU  
-CodTech Data Science Intern  
-[LinkedIn](https://linkedin.com) · [GitHub](https://github.com)
+```cmd
+.venv\Scripts\activate
+```
 
----
+**Linux/macOS:**
+
+```bash
+source .venv/bin/activate
+```
+
+### 5. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Train the model
+
+```bash
+python notebooks/train_model.py
+```
+
+### 7. Run the Streamlit dashboard
+
+```bash
+streamlit run dashboard/app.py
+```
+
+The dashboard will open in your browser.
+
+## 📈 Visualizations
+
+The project includes:
+- Elbow Method and Silhouette Score analysis.
+- Customer cluster distribution.
+- Income vs. Spending Score scatter plots.
+- Age and gender distribution.
+- Segment-wise comparisons.
+- Correlation heatmap.
+- Interactive Plotly charts.
+
+## 💼 Business Applications
+
+Customer segmentation can help businesses:
+- Identify high-value customers.
+- Develop targeted marketing campaigns.
+- Understand customer spending patterns.
+- Improve customer engagement.
+- Create personalized offers and strategies.
+
+## 🔮 Future Improvements
+
+- Experiment with additional clustering algorithms.
+- Improve model evaluation and validation.
+- Add real-time customer data integration.
+- Enhance prediction accuracy and model performance.
+- Add more advanced customer behavior analytics.
+
+## 👨‍💻 Author
+
+**Pavnesh**
+
+- GitHub: [Pavneshh](https://github.com/Pavneshh)
+- Project Repository: [Customer Segmentation](https://github.com/Pavneshh/Customer-Segmentation)
+- Live Dashboard: [Streamlit App](https://customer-segmentation-zvgkb6nea4nvoirl2mdezg.streamlit.app/)
 
 ## 📄 License
 
-MIT License — free to use for learning and portfolio purposes.
+This project is developed for educational and portfolio purposes. Please refer to the dataset's original terms before redistributing it.

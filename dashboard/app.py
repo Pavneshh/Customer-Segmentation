@@ -3,7 +3,7 @@ Customer Segmentation Dashboard  v4.0
 ======================================
 Aesthetic : Editorial Minimal
 Palette   : Cream #FFFDF2  ·  Black #000000  ·  Accents
-Author    : Shyam
+Author    : Pavnesh
 """
 
 import streamlit as st
@@ -556,7 +556,7 @@ if page == "🏠  Home":
                         bgcolor="rgba(0,0,0,0)")))
         fig.update_traces(textinfo="percent", textfont_size=11,
                           marker=dict(line=dict(color="#FFFDF2", width=3)))
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     with col_r:
         sh("Segments at a Glance", "≡")
@@ -581,7 +581,7 @@ if page == "🏠  Home":
     fig.update_layout(**L(height=420, xaxis_title="Annual Income (k$)", yaxis_title="Spending Score"))
     fig.update_layout(title=None)
     fig.update_traces(marker=dict(line=dict(width=0.5,color="#FFFDF2")))
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 
 # ══════════════════════════════════════════════════════════════════════
@@ -611,7 +611,7 @@ elif page == "📊  Overview":
         fig.update_layout(**L(height=380, xaxis_title="Annual Income (k$)", yaxis_title="Spending Score"))
         fig.update_layout(title=None)
         fig.update_traces(marker=dict(line=dict(width=0.5,color="#FFFDF2")))
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     with r1r:
         sh("Age Distribution", "◉")
@@ -620,7 +620,7 @@ elif page == "📊  Overview":
         fig.update_layout(**L(height=380, xaxis_title="Age", yaxis_title="Count", bargap=0.06))
         fig.update_layout(title=None)
         fig.update_traces(marker_line_width=0, opacity=0.85)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     r2a, r2b, r2c = st.columns(3, gap="large")
     with r2a:
@@ -631,7 +631,7 @@ elif page == "📊  Overview":
         fig.update_layout(**L(height=300, showlegend=False, xaxis_title="", yaxis_title="Customers"))
         fig.update_layout(title=None)
         fig.update_traces(textposition="outside", textfont_color="#000000", marker_line_width=0)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     with r2b:
         sh("Spending by Segment", "◑")
@@ -641,7 +641,7 @@ elif page == "📊  Overview":
                               showlegend=False,
                               xaxis=dict(tickangle=-22,gridcolor="#F0EEE3",color="#AAAAAA")))
         fig.update_layout(title=None)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     with r2c:
         sh("Segment Share", "◎")
@@ -651,7 +651,7 @@ elif page == "📊  Overview":
         fig.update_layout(**LN(height=300, showlegend=False))
         fig.update_traces(textinfo="label+percent", textfont_size=9,
                           marker=dict(line=dict(color="#FFFDF2",width=2)))
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     r3l, r3r = st.columns([1,1], gap="large")
     with r3l:
@@ -664,7 +664,7 @@ elif page == "📊  Overview":
             text=corr.round(2).values, texttemplate="%{text}",
             textfont=dict(color="#FFFDF2",size=14), showscale=False, xgap=3, ygap=3))
         fig.update_layout(**LN(height=280))
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     with r3r:
         sh("Income Distribution (Violin)", "◗")
@@ -672,7 +672,7 @@ elif page == "📊  Overview":
                         color="Persona", color_discrete_sequence=CSEQ, box=True, points=False)
         fig.update_layout(**L(height=280, xaxis_title="", yaxis_title="Annual Income (k$)", showlegend=False))
         fig.update_layout(title=None)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
 
 # ══════════════════════════════════════════════════════════════════════
@@ -742,7 +742,7 @@ elif page == "🔍  Segments":
                 radialaxis=dict(visible=True, range=[0,100],
                     gridcolor="#E8E6DC", color="#AAAAAA", tickfont=dict(size=9)),
                 angularaxis=dict(gridcolor="#E8E6DC", color="#333333"))))
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     with rr2:
         sh("Gender Distribution per Segment", "⚧")
@@ -754,7 +754,7 @@ elif page == "🔍  Segments":
                               xaxis=dict(tickangle=-20,gridcolor="#F0EEE3",color="#AAAAAA")))
         fig.update_layout(title=None)
         fig.update_traces(marker_line_width=0, textfont_size=9, textfont_color="#FFFDF2")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     sh("Income vs Spending — by Gender", "◈")
     facet_df = df_raw.copy()
@@ -763,7 +763,7 @@ elif page == "🔍  Segments":
                      color="Persona", facet_col="Gender",
                      color_discrete_sequence=CSEQ, opacity=0.75)
     fig.update_layout(**L(height=360)); fig.update_layout(title=None)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 
 # ══════════════════════════════════════════════════════════════════════
@@ -783,7 +783,7 @@ elif page == "🤖  Predict":
         inp_inc = st.slider("Annual Income (k$)", 15, 140, 60)
         inp_spd = st.slider("Spending Score (1–100)", 1, 100, 50)
         inp_gen = st.radio("Gender", ["Male","Female"], horizontal=True)
-        go_btn  = st.button("→  Predict Segment", use_container_width=True)
+        go_btn  = st.button("→  Predict Segment", width="stretch")
 
     with col_out:
         sh("Prediction", "◎")
@@ -824,7 +824,7 @@ elif page == "🤖  Predict":
             fig_g.update_layout(paper_bgcolor="rgba(0,0,0,0)",
                 font=dict(color="#555555",family="Inter"),
                 height=180, margin=dict(t=20,b=0,l=10,r=10))
-            st.plotly_chart(fig_g, use_container_width=True)
+            st.plotly_chart(fig_g, width="stretch")
 
             sh("Most Similar Real Customers", "◈")
             dist = ((df_raw["Annual Income (k$)"]-inp_inc)**2 +
@@ -834,7 +834,7 @@ elif page == "🤖  Predict":
                 ["CustomerID","Gender","Age","Annual Income (k$)","Spending Score (1-100)","Persona"]
             ].reset_index(drop=True)
             top5.index += 1
-            st.dataframe(top5, use_container_width=True)
+            st.dataframe(top5, width="stretch")
         else:
             st.markdown("""<div class="pred-empty">
 <div class="pred-empty-icon">🤖</div>
@@ -862,7 +862,7 @@ elif page == "📈  Analytics":
                          barmode="stack", color_discrete_sequence=CSEQ)
             fig.update_layout(**L(height=340, xaxis_title="Income Range", yaxis_title="Customers"))
             fig.update_layout(title=None); fig.update_traces(marker_line_width=0)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
         with t1r:
             sh("Avg Spending vs Income Bracket", "◈")
             bkt2 = df_raw.groupby("Income Bucket",observed=True)["Spending Score (1-100)"].mean().reset_index()
@@ -873,7 +873,7 @@ elif page == "📈  Analytics":
             fig.update_layout(title=None)
             fig.update_traces(line=dict(width=2.5),
                               marker=dict(size=10,color="#000000",line=dict(width=2,color="#FFFDF2")))
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
         st.markdown("""<div class="ibox"><p>💡 <strong>Key Insight:</strong> The 30–60k income bracket holds the most customers. Spending score does not rise linearly with income — Aspirational Spenders (low income) frequently outspend Cautious High-Earners.</p></div>""", unsafe_allow_html=True)
 
     with tab2:
@@ -886,7 +886,7 @@ elif page == "📈  Analytics":
             fig.update_layout(**L(height=340, xaxis_title="Age", yaxis_title="Annual Income (k$)"))
             fig.update_layout(title=None)
             fig.update_traces(marker=dict(line=dict(width=0.5,color="#FFFDF2")))
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
         with t2r:
             sh("Age Group Distribution", "◈")
             df_raw["Age Group"] = pd.cut(df_raw["Age"],
@@ -897,7 +897,7 @@ elif page == "📈  Analytics":
                            barmode="group", color_discrete_sequence=CSEQ)
             fig.update_layout(**L(height=340, xaxis_title="Age Group", yaxis_title="Customers"))
             fig.update_layout(title=None); fig.update_traces(marker_line_width=0)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
         st.markdown("""<div class="ibox"><p>💡 <strong>Key Insight:</strong> The 26–35 age group dominates the Premium and Aspirational segments. Budget Shoppers skew older (45+), suggesting price sensitivity rises with age at lower income levels.</p></div>""", unsafe_allow_html=True)
 
     with tab3:
@@ -909,7 +909,7 @@ elif page == "📈  Analytics":
                                color_discrete_sequence=CSEQ, opacity=0.65)
             fig.update_layout(**L(height=340, xaxis_title="Spending Score", yaxis_title="Count", bargap=0.04))
             fig.update_layout(title=None); fig.update_traces(marker_line_width=0)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
         with t3r:
             sh("Spending Tier Breakdown", "◈")
             df_raw["Spend Tier"] = pd.cut(df_raw["Spending Score (1-100)"],
@@ -919,7 +919,7 @@ elif page == "📈  Analytics":
                            barmode="stack", color_discrete_sequence=CSEQ)
             fig.update_layout(**L(height=340, xaxis_title="Spending Tier", yaxis_title="Customers"))
             fig.update_layout(title=None); fig.update_traces(marker_line_width=0)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
         st.markdown("""<div class="ibox"><p>💡 <strong>Key Insight:</strong> High-spending tiers are dominated by Premium Buyers and Aspirational Spenders. Upselling mid-tier customers into high-tier experiences represents the largest untapped revenue opportunity.</p></div>""", unsafe_allow_html=True)
 
 
@@ -948,17 +948,17 @@ elif page == "📋  Data":
     grad      = [c for c in ["Annual Income (k$)","Spending Score (1-100)","Age"] if c in disp.columns]
     try:
         st.dataframe(disp.style.background_gradient(subset=grad, cmap="Greys"),
-                     use_container_width=True, height=400)
+                     width="stretch", height=400)
     except:
-        st.dataframe(disp, use_container_width=True, height=400)
+        st.dataframe(disp, width="stretch", height=400)
 
     dl1, dl2 = st.columns(2)
     with dl1:
         st.download_button("⬇  Download Filtered CSV",
-            df.to_csv(index=False).encode(), "filtered.csv","text/csv", use_container_width=True)
+            df.to_csv(index=False).encode(), "filtered.csv","text/csv", width="stretch")
     with dl2:
         st.download_button("⬇  Download Full Dataset",
-            df_raw.to_csv(index=False).encode(), "full.csv","text/csv", use_container_width=True)
+            df_raw.to_csv(index=False).encode(), "full.csv","text/csv", width="stretch")
 
     divider()
     sh("Cluster Summary Statistics", "≡")
@@ -972,9 +972,9 @@ elif page == "📋  Data":
     summ.insert(0,"Segment",summ["Cluster"].map(lambda c:CLUSTER_PERSONAS.get(c,{}).get("name","?")))
     summ.drop(columns=["Cluster"], inplace=True)
     summ.columns = ["Segment","Customers","Avg Income ($k)","Avg Spending","Avg Age","Female %"]
-    st.dataframe(summ, use_container_width=True, hide_index=True)
+    st.dataframe(summ, width="stretch", hide_index=True)
 
     divider()
     sh("Descriptive Statistics", "◈")
     st.dataframe(df[["Age","Annual Income (k$)","Spending Score (1-100)"]].describe().round(2),
-                 use_container_width=True)
+                 width="stretch")
